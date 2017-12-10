@@ -10,8 +10,7 @@
  - [DCC++ Discussions on Trainboard](http://www.trainboard.com/highball/index.php?forums/dcc.177/)  
  --- 
  - [NMRA](http://www.nmra.org) National Model Railroad Association  
- - [Arduino](http://www.arduino.cc/) Open-source Hardware  
- - [Processing](http://processing.org/) Open-source GUI Software  
+ - [PlatformIO IDE](http://platformio.org/platformio-ide) Open-source IDE  
  - [JMRI](http://www.jmri.org/) Java Model Railroad Interface  
  - [GitHub](https://github.com/) How people build software  
 
