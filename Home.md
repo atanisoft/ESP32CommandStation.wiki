@@ -2,7 +2,7 @@
 *[DCC Introduction Page](https://github.com/DccPlusPlus/BaseStation/wiki/DCC-Introduction)* - Describes All DCC systems and their purpose.  
 *[What is DCC++ESP32](https://github.com/atanisoft/DCCppESP32/blob/master/README.md)* - Describes this DCC system.  
 *[What is DCC++ESP32 BaseStation](https://github.com/atanisoft/DCCppESP32/wiki/What-is-DCCppESP32)* - This is about the Hardware that Hooks to the Tracks.  
-*[Getting Started with DCC++ESP32 Guide]()* - A step by step guide to installing the software on an ESP32. COMING SOON  
+*[DCC++ESP32 Hardware](https://github.com/atanisoft/DCCppESP32/wiki/DCCppESP32-Hardware)* - This describes the hardware that makes up a DCC++ESP32 base station.
 *[DCC++ BaseStation Commands](https://github.com/DccPlusPlus/BaseStation/wiki/Commands-for-DCCpp-BaseStation)* - Descriptions of the DCC++ BaseStation Commands.  
   
 ## Pages of Importance and Links
