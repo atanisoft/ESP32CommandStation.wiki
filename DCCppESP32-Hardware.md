@@ -24,6 +24,15 @@ This board is not made by WeMos.cc but is silkscreened with their logo on the ba
 ![Lily GO ESP32](https://raw.githubusercontent.com/atanisoft/DCCppESP32/master/docs/esp32-boards/LilyGO-esp32-uno.jpg)
 
 This is the easiest board to get working with DCC++ESP32 as it has the Arduino Uno R3 pin layout. However, due to the GPIO pin assignment for the Analog headers a few jumpers will be required on the motor shield as shown in the top picture for the Arduino Motor Shield (A0 -> A2, A1 -> A3). This board has four usable Analog pins: A2, A3, A4, A5. As such it can support at most two motor shields (with two track outputs each).
+### Recommended Config.h settings
+| VAR | VALUE | NOTE |
+| --- | ----- | ---- |
+| MOTORBOARD_ENABLE_PIN_MAIN | 25 ||
+| MOTORBOARD_CURRENT_SENSE_MAIN | ADC1_CHANNEL_0 | GPIO 36, SVP.<br/>For Arduino Motor Shield usage, add a jump from A0 to A4 on the motor shield. This is required as A0 is connected to ADC2_CHANNEL_2 which is not usable when WiFi is active.|
+| MOTORBOARD_ENABLE_PIN_PROG | 23 ||
+| MOTORBOARD_CURRENT_SENSE_PROG | ADC1_CHANNEL_3 | GPIO 39, SVN.<br/>For Arduino Motor Shield usage, add a jump from A1 to A5 on the motor shield. This is required as A1 is connected to ADC2_CHANNEL_0 which is not usable when WiFi is active.|
+| DCC_SIGNAL_PIN_OPERATIONS | 19 ||
+| DCC_SIGNAL_PIN_PROGRAMMING | 18 ||
 
 ## "WeMos" D1 Mini ESP32
 This is another of the WeMos clone boards that is also not made by WeMos.
@@ -37,8 +46,37 @@ This is one of the best boards out there as it fits in a breadboard easily.
 
 This board has six usable Analog inputs (SVP/GPIO36, SVN/GPIO39, GPIO35, GPIO33, GPIO34, GPIO32) so it can support up to three motor shield (with two track outputs).
 
+### Recommended Config.h settings
+| VAR | VALUE | NOTE |
+| --- | ----- | ---- |
+| MOTORBOARD_ENABLE_PIN_MAIN | 25 ||
+| MOTORBOARD_CURRENT_SENSE_MAIN | ADC1_CHANNEL_0 | GPIO 36, SVP|
+| MOTORBOARD_ENABLE_PIN_PROG | 23 ||
+| MOTORBOARD_CURRENT_SENSE_PROG | ADC1_CHANNEL_3 | GPIO 39, SVN|
+| DCC_SIGNAL_PIN_OPERATIONS | 19 ||
+| DCC_SIGNAL_PIN_PROGRAMMING | 18 ||
+
 ## ESP32 Lolin OLED
 This board is common on Aliexpress or similar sites and includes an OLED screen on the chip.
 ![ESP32 Lolin OLED](https://raw.githubusercontent.com/atanisoft/DCCppESP32/master/docs/esp32-boards/esp32-lolin-oled.jpg)
 
-The downside of this board is only has two usable Analog pins (SVP/GPIO36, SVN/GPIO39) so it can only support one motor shield (with two track outputs).
+This board only has two usable Analog pins (SVP/GPIO36, SVN/GPIO39) so it can only support one motor shield (with two track outputs).
+
+### Recommended Config.h settings
+| VAR | VALUE | NOTE |
+| --- | ----- | ---- |
+| MOTORBOARD_ENABLE_PIN_MAIN | 25 ||
+| MOTORBOARD_CURRENT_SENSE_MAIN | ADC1_CHANNEL_0 | SVP on silkscreen (pin farthest from OLED screen on short header side) |
+| MOTORBOARD_ENABLE_PIN_PROG | 14 ||
+| MOTORBOARD_CURRENT_SENSE_PROG | ADC1_CHANNEL_3 | SVN on silkscreen (pin farthest from OLED screen on long header side) |
+| DCC_SIGNAL_PIN_OPERATIONS | 26 ||
+| DCC_SIGNAL_PIN_PROGRAMMING | 12 ||
+| INFO_SCREEN_SDA_PIN | 5 | see note below |
+| INFO_SCREEN_SCL_PIN | 4 | see note below |
+| INFO_SCREEN_OLED | true ||
+| OLED_CHIPSET | SH1306 ||
+| INFO_SCREEN_OLED_I2C_ADDRESS | 0x3C ||
+| INFO_SCREEN_OLED_VERTICAL_FLIP | false ||
+| INFO_SCREEN_OLED_LINES | 5 ||
+
+**NOTE:** This board does not use the standard SDA/SCL pins and until Arduino-ESP32 supports the D-Duino32 variant SDA/SCL must be defined in Config.h as above.
