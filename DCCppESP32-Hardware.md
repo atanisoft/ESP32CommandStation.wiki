@@ -23,14 +23,14 @@ In addition to the issue with ADC2 any access to flash can cause the ESP32 to cr
 This board is not made by WeMos.cc but is silkscreened with their logo on the back side.
 ![Lily GO ESP32](https://raw.githubusercontent.com/atanisoft/DCCppESP32/master/docs/esp32-boards/LilyGO-esp32-uno.jpg)
 
-This is the easiest board to get working with DCC++ESP32 as it has the Arduino Uno R3 pin layout. However, due to the GPIO pin assignment for the Analog headers a few jumpers will be required on the motor shield as shown in the top picture for the Arduino Motor Shield (A0 -> A2, A1 -> A3). This board has four usable Analog pins: A2, A3, A4, A5. As such it can support at most two motor shields (with two track outputs each).
+This is the easiest board to get working with DCC++ESP32 as it has the Arduino Uno R3 pin layout. However, due to the GPIO pin assignment for the Analog headers a few jumpers will be required on the motor shield as shown in the top picture for the Arduino Motor Shield (A0 -> A2, A1 -> A3). This board has four usable Analog pins: A2 (GPIO35), A3 (GPIO34), A4 (GPIO36/SVP), A5 (GPIO39/SVN). As such it can support at most two motor shields (with two track outputs each).
 ### Recommended Config.h settings
 | VAR | VALUE | NOTE |
 | --- | ----- | ---- |
 | MOTORBOARD_ENABLE_PIN_MAIN | 25 ||
-| MOTORBOARD_CURRENT_SENSE_MAIN | ADC1_CHANNEL_0 | GPIO 36, SVP.<br/>For Arduino Motor Shield usage, add a jump from A0 to A4 on the motor shield. This is required as A0 is connected to ADC2_CHANNEL_2 which is not usable when WiFi is active.|
+| MOTORBOARD_CURRENT_SENSE_MAIN | ADC1_CHANNEL_0 | GPIO 36, SVP.<br/>For Arduino Motor Shield usage, add a jump from A0 to A4 on the motor shield. This is required as A0 is connected to ADC2_CHANNEL_2 which is not usable when WiFi is active.<br/>It is also possible to jumper A0 to A3 which is GPIO 35 on this board, if you use this option use ADC1_CHANNEL_7 which maps to this pin.|
 | MOTORBOARD_ENABLE_PIN_PROG | 23 ||
-| MOTORBOARD_CURRENT_SENSE_PROG | ADC1_CHANNEL_3 | GPIO 39, SVN.<br/>For Arduino Motor Shield usage, add a jump from A1 to A5 on the motor shield. This is required as A1 is connected to ADC2_CHANNEL_0 which is not usable when WiFi is active.|
+| MOTORBOARD_CURRENT_SENSE_PROG | ADC1_CHANNEL_3 | GPIO 39, SVN.<br/>For Arduino Motor Shield usage, add a jump from A1 to A5 on the motor shield. This is required as A1 is connected to ADC2_CHANNEL_0 which is not usable when WiFi is active. <br/>It is also possible to jumper A1 to A4 which is GPIO 34 on this board, if you use this option use ADC1_CHANNEL_6 which maps to this pin.|
 | DCC_SIGNAL_PIN_OPERATIONS | 19 ||
 | DCC_SIGNAL_PIN_PROGRAMMING | 18 ||
 
