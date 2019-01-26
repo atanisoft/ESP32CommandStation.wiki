@@ -1,7 +1,7 @@
 # Motor Shield Compatibility
 There are three types of motor shields that are supported by DCC++ESP32: Arduino Motor Shield (or one of its clones), Pololu MC33926 and BTS7960B (frequently described as IBT_2).
 
-## Arduino Motor Shield
+## Arduino Motor Shield (or clones)
 Currently the only motor shield that has been tested is the standard Arduino Motor Shield shown below:
 ![Arduino Motor Shield - Front](https://raw.githubusercontent.com/atanisoft/DCCppESP32/master/docs/motor-boards/arduino-shield.jpg)
 
