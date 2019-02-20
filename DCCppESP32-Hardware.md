@@ -79,4 +79,4 @@ This board only has two usable Analog pins (SVP/GPIO36, SVN/GPIO39) so it can on
 | INFO_SCREEN_OLED_VERTICAL_FLIP | false ||
 | INFO_SCREEN_OLED_LINES | 5 ||
 
-**NOTE:** This board does not use the standard SDA/SCL pins and until Arduino-ESP32 supports the D-Duino32 variant SDA/SCL must be defined in Config.h as above.
+**NOTE:** This board does not use the standard SDA/SCL pins, be sure to select the board type of "D-duino-32" in platformio.ini.
